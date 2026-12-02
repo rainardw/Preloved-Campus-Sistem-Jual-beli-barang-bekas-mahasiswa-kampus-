@@ -42,6 +42,7 @@ PrelovedCampus/
 ├── public/
 │   └── index.html                   # Antarmuka web frontend (HTML, CSS, Vanilla JS)
 └── README.md
+```
 
 # Dokumentasi REST API
 
