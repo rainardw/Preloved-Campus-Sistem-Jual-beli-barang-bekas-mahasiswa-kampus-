@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preloved Campus — Jual Beli Barang Bekas Mahasiswa</title>
+    <style>
+        :root {
+          --primary: #1d4ed8;
+          --bg: #fdf6ed; /* Soft cream fashluxe */
+          --card: #ffffff;
+          --text: #000000;
+          --muted: #4b5563;
+          --border: #111111; /* Kontras gelap pop art */
+          --success: #059669;
+          --danger: #fca5a5;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 50px;}
+
+        header {
+          background: var(--bg);
+          border-bottom: 3px solid var(--border);
+          padding: 20px 40px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          position: sticky;
+          top: 0;
+          z-index: 10;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand h1 { margin: 0; font-size: 1.8rem; font-weight: 800; color: #000000; letter-spacing: -0.5px; }
+        .brand span { color: var(--primary); }
+        .brand p { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+
+        .btn {
+          border: 3px solid var(--border);
+          border-radius: 20px;
+          padding: 12px 24px;
+          font-weight: 700;
+          cursor: pointer;
+          font-size: 0.95rem;
+          transition: all 0.2s ease;
+          box-shadow: 2px 2px 0px var(--border);
+        }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px var(--border); }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: #1e3a8a; }
+        .btn-success { background: #10b981; color: #fff; }
+        .btn-success:hover { background: #059669; }
+        .btn-danger { background: #fca5a5; color: #000; }
+        .btn-danger:hover { background: #f87171; }
+        .btn-outline { background: #fff; color: var(--text); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+
+        .container { max-width: 1280px; margin: 30px auto; padding: 0 20px; }
+
+        /* Search & Filter Toolbar */
+        .toolbar {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px;
+          margin-bottom: 35px;
+          align-items: center;
+        }
+        .search-wrapper {
+          display: flex;
+          flex: 1;
+          min-width: 300px;
+          border: 3px solid var(--border);
+          border-radius: 30px;
+          background: #fef08a; /* Soft Yellow */
+          overflow: hidden;
+          box-shadow: 3px 3px 0px var(--border);
+        }
+        .search-wrapper input {
+          flex: 1;
+          padding: 14px 20px;
+          border: none;
+          background: transparent;
+          font-size: 1rem;
+          outline: none;
+          font-weight: 500;
+        }
+        .search-btn {
+          background: #000;
+          color: #fff;
+          border: none;
+          padding: 0 25px;
+          font-weight: 700;
+          cursor: pointer;
+        }
+
+        .filters { display: flex; gap: 10px; flex-wrap: wrap; }
+        .chip {
+          padding: 10px 18px;
+          border-radius: 20px;
+          border: 3px solid var(--border);
+          background: #fff;
+          cursor: pointer;
+          font-size: 0.9rem;
+          font-weight: 700;
+          box-shadow: 2px 2px 0px var(--border);
+          transition: all 0.15s ease;
+        }
+        .chip.active { background: #38bdf8; color: #000; } /* Soft Blue */
+        .chip:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px var(--border); }
+
+        /* Catalog Grid */
+        .grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+          gap: 24px;
+        }
+        .card {
+          background: var(--card);
+          border: 3px solid var(--border);
+          border-radius: 24px;
+          padding: 16px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 12px;
+          box-shadow: 5px 5px 0px var(--border);
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: 7px 7px 0px var(--border); }
+        .card.sold { opacity: 0.65; background: #f3f4f6; }
+
+        /* Gambar Produk */
+        .product-img-wrapper {
+          position: relative;
+          width: 100%;
+          height: 200px;
+          border: 3px solid var(--border);
+          border-radius: 18px;
+          overflow: hidden;
+          background: #e5e7eb;
+        }
+        .product-img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .heart-btn {
+          position: absolute;
+          top: 10px;
+          right: 10px;
+          background: rgba(255, 255, 255, 0.9);
+          border: 2px solid var(--border);
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          font-size: 1rem;
+        }
+
+        /* Badges */
+        .card-top { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+        .badge {
+          font-size: 0.75rem;
+          padding: 6px 12px;
+          border-radius: 15px;
+          font-weight: 700;
+          border: 2px solid var(--border);
+          background: #bfdbfe; /* Pastel Blue */
+          color: #000;
+        }
+        .status {
+          font-size: 0.75rem;
+          padding: 6px 12px;
+          border-radius: 15px;
+          font-weight: 800;
+          border: 2px solid var(--border);
+        }
+        .status.available { background: #a7f3d0; color: #047857; }
+        .status.sold { background: #f3f4f6; color: #4b5563; }
+
+        .title { margin: 6px 0 2px; font-size: 1.2rem; font-weight: 800; line-height: 1.3; }
+        .price { font-size: 1.4rem; font-weight: 900; color: var(--primary); margin: 2px 0 6px; }
+
+        .meta {
+          font-size: 0.85rem;
+          color: var(--muted);
+          line-height: 1.6;
+          border-top: 2px dashed #e5e7eb;
+          padding-top: 8px;
+        }
+        .meta strong { color: #000; }
+
+        .seller-info {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          margin-top: 4px;
+        }
+        .avatar {
+          width: 24px;
+          height: 24px;
+          border-radius: 50%;
+          border: 1px solid #000;
+          background: #fbcfe8;
+          display: inline-block;
+          text-align: center;
+          line-height: 22px;
+          font-size: 0.7rem;
+          font-weight: 800;
+        }
+
+        .desc { font-size: 0.85rem; color: #374151; margin: 6px 0; font-style: italic; }
+
+        .rating { color: #f59e0b; font-size: 0.8rem; margin: 4px 0; }
+
+        .actions { display: flex; gap: 8px; margin-top: 8px; }
+        .actions .btn { flex: 1; padding: 10px 12px; font-size: 0.85rem; border-radius: 15px; }
+
+        /* Modal dialog */
+        .modal-backdrop {
+          position: fixed;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.6);
+          backdrop-filter: blur(4px);
+          display: none;
+          align-items: center;
+          justify-content: center;
+          padding: 16px;
+          z-index: 20;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal {
+          background: #fff;
+          width: 100%;
+          max-width: 480px;
+          border: 4px solid var(--border);
+          border-radius: 28px;
+          padding: 24px;
+          box-shadow: 8px 8px 0px var(--border);
+        }
+        .modal h2 { margin-top: 0; font-size: 1.4rem; font-weight: 900; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+        .form-group input, .form-group select, .form-group textarea {
+          width: 100%;
+          padding: 10px 14px;
+          border: 3px solid var(--border);
+          border-radius: 12px;
+          font-size: 0.9rem;
+          outline: none;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+          background: #fef08a; /* visual highlignt */
+        }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+        .empty { text-align: center; color: var(--muted); padding: 50px 16px; grid-column: 1 / -1; font-weight: 700;}
+    </style>
+</head>
+<body>
+<header>
+    <div class="brand">
+        <div>
+            <h1>Preloved <span>Campus</span> ✨</h1>
+            <p>Pasar Barang Bekas Mahasiswa Estetik</p>
+        </div>
+    </div>
+    <button class="btn btn-primary" onclick="bukaModal()">+ Jual Barang</button>
+</header>
+
+<main class="container">
+    <div class="toolbar">
+        <div class="search-wrapper">
+            <input type="text" id="searchInput" placeholder="Cari buku, kalkulator, meja, atau nama penjual..." oninput="muatBarang()" />
+            <button class="search-btn" onclick="muatBarang()">Cari</button>
+        </div>
+        <div class="filters" id="filterBar">
+            <button class="chip active" onclick="pilihKategori('Semua', this)">Semua</button>
+            <button class="chip" style="background:#fbcfe8;" onclick="pilihKategori('Buku & Modul', this)">Buku &amp; Modul</button>
+            <button class="chip" style="background:#fed7aa;" onclick="pilihKategori('Elektronik', this)">Elektronik</button>
+            <button class="chip" style="background:#bbf7d0;" onclick="pilihKategori('Perlengkapan Kost', this)">Perlengkapan Kost</button>
+            <button class="chip" style="background:#fef08a;" onclick="pilihKategori('Lainnya', this)">Lainnya</button>
+        </div>
+    </div>
+
+    <div class="grid" id="katalogGrid"></div>
+</main>
+
+<!-- Modal Posting Barang -->
+<div class="modal-backdrop" id="modalTambah">
+    <div class="modal">
+        <h2>Posting Barang Preloved 🏷️</h2>
+        <form id="formBarang" onsubmit="kirimBarang(event)">
+            <div class="form-group">
+                <label>Nama Barang</label>
+                <input type="text" id="nama" required placeholder="Contoh: Lampu Meja LED Estetik" />
+            </div>
+            <div class="form-group">
+                <label>Kategori</label>
+                <select id="kategori">
+                    <option value="Buku & Modul">Buku &amp; Modul</option>
+                    <option value="Elektronik">Elektronik</option>
+                    <option value="Perlengkapan Kost">Perlengkapan Kost</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Kondisi</label>
+                <input type="text" id="kondisi" required placeholder="Contoh: 95% Mulus, pemakaian sebulan" />
+            </div>
+            <div class="form-group">
+                <label>Harga (Rp)</label>
+                <input type="number" id="harga" required min="1000" placeholder="45000" />
+            </div>
+            <div class="form-group">
+                <label>Nama Penjual &amp; Jurusan</label>
+                <input type="text" id="penjual" required placeholder="Nadia - Informatika" />
+            </div>
+            <div class="form-group">
+                <label>No. WhatsApp</label>
+                <input type="text" id="kontak" required placeholder="0812xxxxxxxx" />
+            </div>
+            <div class="form-group">
+                <label>Link Foto / Gambar Produk (URL)</label>
+                <input type="url" id="gambar" placeholder="https://example.com/foto.jpg" />
+            </div>
+            <div class="form-group">
+                <label>Deskripsi Singkat</label>
+                <textarea id="deskripsi" rows="3" placeholder="Sebutkan detail, minus, dan lokasi ketemuan (COD) di kampus..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" onclick="tutupModal()">Batal</button>
+                <button type="submit" class="btn btn-primary">Publikasikan 🚀</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    let kategoriAktif = 'Semua';
+
+    function formatRupiah(angka) {
+      return 'Rp ' + Number(angka).toLocaleString('id-ID');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function pilihKategori(kategori, el) {
+      kategoriAktif = kategori;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      muatBarang();
+    }
+
+    async function muatBarang() {
+      const q = document.getElementById('searchInput').value.trim();
+      const params = new URLSearchParams();
+      if (kategoriAktif !== 'Semua') params.append('kategori', kategoriAktif);
+      if (q) params.append('q', q);
+
+      const res = await fetch('/api/barang?' + params.toString());
+      const items = await res.json();
+      const grid = document.getElementById('katalogGrid');
+
+      if (!items.length) {
+        grid.innerHTML = '<div class="empty">Belum ada barang yang di-post di kategori ini. Yuk jadi yang pertama!</div>';
+        return;
+      }
+
+      grid.innerHTML = items.map(item => `
+        <article class="card ${item.terjual ? 'sold' : ''}">
+          <div>
+            <div class="product-img-wrapper">
+              <img class="product-img" src="${escapeHtml(item.gambar)}" alt="${escapeHtml(item.nama)}" onerror="this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format&fit=crop'">
+              <button class="heart-btn">❤️</button>
+            </div>
+
+            <div class="card-top">
+              <span class="badge" style="background: ${getBadgeColor(item.kategori)};">${escapeHtml(item.kategori)}</span>
+              <span class="status ${item.terjual ? 'sold' : 'available'}">
+                ${item.terjual ? 'TERJUAL' : 'TERSEDIA'}
+              </span>
+            </div>
+
+            <h3 class="title">${escapeHtml(item.nama)}</h3>
+            <div class="price">${formatRupiah(item.harga)}</div>
+            <div class="rating">⭐️⭐️⭐️⭐️⭐️</div>
+
+            <div class="meta">
+              Kondisi: <strong>${escapeHtml(item.kondisi)}</strong>
+              <div class="seller-info">
+                <span class="avatar">${escapeHtml(item.penjual.charAt(0).toUpperCase())}</span>
+                <span>Penjual: ${escapeHtml(item.penjual)} (WA: ${escapeHtml(item.kontak)})</span>
+              </div>
+            </div>
+            <p class="desc">"${escapeHtml(item.deskripsi)}"</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-success" ${item.terjual ? 'disabled' : ''} onclick="beliBarang(${item.id})">
+              ${item.terjual ? 'Sudah Terjual' : 'Hubungi Penjual'}
+            </button>
+            <button class="btn btn-outline btn-danger" onclick="hapusBarang(${item.id})">Hapus</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function getBadgeColor(kat) {
+      if (kat === 'Buku & Modul') return '#fbcfe8';
+      if (kat === 'Elektronik') return '#fed7aa';
+      if (kat === 'Perlengkapan Kost') return '#bbf7d0';
+      return '#fef08a';
+    }
+
+    async function kirimBarang(event) {
+      event.preventDefault();
+      const payload = {
+        nama: document.getElementById('nama').value,
+        kategori: document.getElementById('kategori').value,
+        kondisi: document.getElementById('kondisi').value,
+        harga: parseInt(document.getElementById('harga').value, 10),
+        penjual: document.getElementById('penjual').value,
+        kontak: document.getElementById('kontak').value,
+        gambar: document.getElementById('gambar').value,
+        deskripsi: document.getElementById('deskripsi').value
+      };
+
+      const res = await fetch('/api/barang', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.ok) {
+        document.getElementById('formBarang').reset();
+        tutupModal();
+        muatBarang();
+      } else {
+        const err = await res.json();
+        alert(err.error || 'Gagal menyimpan barang');
+      }
+    }
+
+    async function beliBarang(id) {
+      if (!confirm('Hubungi penjual dan tandai barang ini sebagai TERJUAL?')) return;
+      const res = await fetch('/api/barang?id=' + id, { method: 'PUT' });
+      if (res.ok) muatBarang();
+    }
+
+    async function hapusBarang(id) {
+      if (!confirm('Hapus barang ini dari katalog?')) return;
+      const res = await fetch('/api/barang?id=' + id, { method: 'DELETE' });
+      if (res.ok) muatBarang();
+    }
+
+    function bukaModal() { document.getElementById('modalTambah').classList.add('open'); }
+    function tutupModal() { document.getElementById('modalTambah').classList.remove('open'); }
+
+    muatBarang();
+</script>
+</body>
+</html>
