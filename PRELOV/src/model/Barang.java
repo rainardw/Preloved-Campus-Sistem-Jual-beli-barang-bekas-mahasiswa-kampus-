@@ -9,11 +9,13 @@ public class Barang {
     private String penjual;
     private String kontak;
     private String deskripsi;
-    private String gambar; // Atribut baru untuk foto produk
+    private String gambar;
+    private String pin;
     private boolean terjual;
 
     public Barang(int id, String nama, String kategori, String kondisi, int harga,
-                  String penjual, String kontak, String deskripsi, String gambar, boolean terjual) {
+                  String penjual, String kontak, String deskripsi, String gambar,
+                  String pin, boolean terjual) {
         this.id = id;
         this.nama = nama;
         this.kategori = kategori;
@@ -23,6 +25,7 @@ public class Barang {
         this.kontak = kontak;
         this.deskripsi = deskripsi;
         this.gambar = gambar;
+        this.pin = pin;
         this.terjual = terjual;
     }
 
@@ -35,12 +38,14 @@ public class Barang {
     public String getKontak() { return kontak; }
     public String getDeskripsi() { return deskripsi; }
     public String getGambar() { return gambar; }
+    public String getPin() { return pin; }
     public boolean isTerjual() { return terjual; }
 
     public void setTerjual(boolean terjual) {
         this.terjual = terjual;
     }
 
+    // PIN sengaja tidak disertakan di toJson() agar aman dan tidak bocor ke klien
     public String toJson() {
         return "{"
                 + "\"id\":" + id + ","
